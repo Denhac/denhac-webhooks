@@ -4,7 +4,7 @@ namespace App\DataCache;
 
 use App\External\WooCommerce\Api\WooCommerceApi;
 use App\External\WooCommerce\MetaData;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
