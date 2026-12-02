@@ -8,24 +8,14 @@ use App\External\WooCommerce\Api\WooCommerceApi;
 use App\Models\Customer;
 use App\Models\Subscription;
 use App\Models\UserMembership;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('denhac:update-base-data {--dry-run}')]
+#[Description('Updates the base layer of data with things we might have missed with WooCommerce')]
 class UpdateBaseData extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'denhac:update-base-data {--dry-run}';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Updates the base layer of data with things we might have missed with WooCommerce';
-
     /**
      * @var WooCommerceApi
      */

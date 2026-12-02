@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,15 +18,10 @@ use Illuminate\Support\Collection;
  *
  * @method static Builder wherePlanId($planId)
  */
+#[Fillable('name', 'plan_id', 'max_people')]
 class VolunteerGroup extends Model
 {
     use HasFactory;
-
-    protected $fillable = [
-        'name',
-        'plan_id',
-        'max_people',
-    ];
 
     public function channels(): HasMany
     {

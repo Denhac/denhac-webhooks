@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /**
  * Class TempBan
@@ -15,16 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property ?string reason
  * @property ?string banned_by_id
  */
+#[Fillable('user_id', 'channel_id', 'expires_at', 'reason', 'banned_by_id')]
 class TempBan extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'channel_id',
-        'expires_at',
-        'reason',
-        'banned_by_id',
-    ];
-
     protected function casts(): array
     {
         return [

@@ -47,9 +47,7 @@ class CardUpdateRequestsController extends Controller
             'active' => ['required', 'boolean'],
         ]);
 
-        if ($validator->fails()) {
-            throw new Exception('Card status update was malformed: '.$validator->errors()->toJson());
-        }
+        throw_if($validator->fails(), new Exception('Card status update was malformed: '.$validator->errors()->toJson()));
 
         $validated = $validator->validated();
 

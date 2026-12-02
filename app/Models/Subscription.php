@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -12,15 +13,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int customer_id
  * @property Customer customer
  */
+#[Fillable('id', 'customer_id', 'status')]
 class Subscription extends Model
 {
     use SoftDeletes;
-
-    protected $fillable = [
-        'id',
-        'customer_id',
-        'status',
-    ];
 
     public function customer(): BelongsTo
     {

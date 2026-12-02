@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string type
  * @property string value
  */
+#[Fillable('volunteer_group_id', 'type', 'value')]
 class VolunteerGroupChannel extends Model
 {
     use HasFactory;
@@ -20,12 +22,6 @@ class VolunteerGroupChannel extends Model
     public const SLACK_USERGROUP_ID = 'slack_usergroup_id';
 
     public const GOOGLE_GROUP_EMAIL = 'google_group_email';
-
-    protected $fillable = [
-        'volunteer_group_id',
-        'type',
-        'value',
-    ];
 
     public function group(): BelongsTo
     {

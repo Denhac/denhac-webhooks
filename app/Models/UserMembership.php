@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\UserMembershipFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @method static UserMembershipFactory factory()
  */
+#[Fillable('id', 'plan_id', 'status', 'customer_id')]
 class UserMembership extends Model
 {
     use SoftDeletes;
@@ -46,13 +48,6 @@ class UserMembership extends Model
     public const int MEMBERSHIP_EVENTS_MANAGER = 22823;
 
     public const int SERVER_ROOM_ACCESS = 47984;
-
-    protected $fillable = [
-        'id',
-        'plan_id',
-        'status',
-        'customer_id',
-    ];
 
     public function customer(): BelongsTo
     {

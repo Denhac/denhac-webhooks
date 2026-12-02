@@ -5,27 +5,17 @@ namespace App\Console\Commands;
 use App\Issues\IssueChecker;
 use App\Issues\Types\ICanFixThem;
 use App\Issues\Types\IssueBase;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
+#[Signature('denhac:identify-issues')]
+#[Description('Identifies issues with membership and access')]
 class IdentifyIssues extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'denhac:identify-issues';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Identifies issues with membership and access';
-
     /**
      * Generate and print out all of our issues
      */

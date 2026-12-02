@@ -3,26 +3,16 @@
 namespace App\Console\Commands\QuickBooks;
 
 use App\External\QuickBooks\QuickBooksAuthSettings;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use QuickBooksOnline\API\Core\OAuth\OAuth2\OAuth2LoginHelper;
 use QuickBooksOnline\API\DataService\DataService;
 
+#[Signature('quickbooks:refresh-access-token')]
+#[Description('Refreshes the access token that expires hourly with QuickBooks')]
 class RefreshAccessToken extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'quickbooks:refresh-access-token';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Refreshes the access token that expires hourly with QuickBooks';
-
     /**
      * Execute the console command.
      */

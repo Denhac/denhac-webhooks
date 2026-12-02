@@ -12,7 +12,7 @@ use App\Issues\Types\WordPress\SubscriptionFirstPaymentFailed;
 use App\Issues\Types\WordPress\SubscriptionOnHoldTooLong;
 use App\Issues\Types\WordPress\SubscriptionStuckOnHoldAfterFailedRenewal;
 use App\Models\UserMembership;
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 
 class OnHoldSubscriptionIssues implements IssueCheck
 {
