@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -9,12 +10,9 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @property array card_holders
  */
+#[Fillable('card_holders')]
 class ActiveCardHolderUpdate extends Model
 {
-    protected $fillable = [
-        'card_holders',
-    ];
-
     protected function casts(): array
     {
         return [

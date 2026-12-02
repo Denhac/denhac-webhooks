@@ -4,24 +4,14 @@ namespace App\Console\Commands;
 
 use App\Actions\Slack\VerifySlackUserProfile;
 use App\External\Slack\SlackApi;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
+#[Signature('denhac:slack-profile-fields-update')]
+#[Description('Update any slack profiles that were missed by the user_change event')]
 class SlackProfileFieldsUpdate extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'denhac:slack-profile-fields-update';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Update any slack profiles that were missed by the user_change event';
-
     private SlackApi $api;
 
     /**

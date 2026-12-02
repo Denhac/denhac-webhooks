@@ -4,25 +4,15 @@ namespace App\Console\Commands\QuickBooks;
 
 use App\Actions\QuickBooks\GenerateVendingNetJournalEntry;
 use App\External\QuickBooks\QuickBooksAuthSettings;
-use Illuminate\Support\Carbon;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 
+#[Signature('quickbooks:generate-vending-net-journal-entry')]
+#[Description('Generates a vending net journal entry for yesterday')]
 class GenerateVendingNetJournalEntryCommand extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'quickbooks:generate-vending-net-journal-entry';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Generates a vending net journal entry for yesterday';
-
     /**
      * Execute the console command.
      */

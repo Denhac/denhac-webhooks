@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property string waiver_id
@@ -18,19 +19,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Carbon created_at
  * @property Carbon updated_at
  */
+#[Fillable('waiver_id', 'template_id', 'template_version', 'status', 'email', 'first_name', 'last_name', 'customer_id')]
 class Waiver extends Model
 {
-    protected $fillable = [
-        'waiver_id',
-        'template_id',
-        'template_version',
-        'status',
-        'email',
-        'first_name',
-        'last_name',
-        'customer_id',
-    ];
-
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);

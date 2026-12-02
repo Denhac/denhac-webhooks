@@ -7,21 +7,18 @@ use App\External\HasApiProgressBar;
 use App\External\WooCommerce\Api\WooCommerceApi;
 use App\Models\Customer;
 use App\Notifications\GitHubInviteExpired;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
+#[Signature('denhac:clear-out-failed-git-hub-invites {--dry-run}')]
+#[Description("Members can add their GitHub username to their profile, but they don't always accept the\n    invite and it expires after 7 days. GitHub keeps those and we can check against our customers. If there's a failed\n    invite, we update their profile to remove the GitHub username (they can add it back) and email them if they are a\n    current member letting them know about the issue.")]
 class ClearOutFailedGitHubInvites extends Command
 {
     use HasApiProgressBar;
-
-    protected $signature = 'denhac:clear-out-failed-git-hub-invites {--dry-run}';
-
-    protected $description = 'Members can add their GitHub username to their profile, but they don\'t always accept the
-    invite and it expires after 7 days. GitHub keeps those and we can check against our customers. If there\'s a failed
-    invite, we update their profile to remove the GitHub username (they can add it back) and email them if they are a
-    current member letting them know about the issue.';
 
     private GitHubApi $gitHubApi;
 

@@ -3,18 +3,18 @@
 namespace App\Console\Commands\QuickBooks;
 
 use App\External\QuickBooks\QuickBookReferences;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use QuickBooksOnline\API\Data\IPPClass;
 use QuickBooksOnline\API\DataService\DataService;
 use QuickBooksOnline\API\ReportService\ReportName;
 use QuickBooksOnline\API\ReportService\ReportService;
 
+#[Signature('quickbooks:print-budgets')]
+#[Description('This is just a test command to print QuickBooks budgets')]
 class PrintBudgets extends Command
 {
-    protected $signature = 'quickbooks:print-budgets';
-
-    protected $description = 'This is just a test command to print QuickBooks budgets';
-
     public function handle(): void
     {
         /** @var DataService $dataService */

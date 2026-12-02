@@ -2,26 +2,16 @@
 
 namespace App\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Spatie\EventSourcing\StoredEvents\Models\EloquentStoredEvent;
 use Spatie\SchemalessAttributes\SchemalessAttributes;
 
+#[Signature('event-sourcing:fix-aggregate-version {--dry-run}')]
+#[Description('Fix aggregate versions in our stored event, in case someone deleted an event')]
 class FixEventSourcingAggregateVersion extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'event-sourcing:fix-aggregate-version {--dry-run}';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Fix aggregate versions in our stored event, in case someone deleted an event';
-
     /**
      * Create a new command instance.
      *

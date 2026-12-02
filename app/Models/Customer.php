@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Support\Carbon;
 use Database\Factories\CustomerFactory;
 use Hashids\Hashids;
+use Illuminate\Database\Eloquent\Attributes\Appends;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -44,30 +47,14 @@ use Illuminate\Support\Collection;
  * @method static CustomerFactory factory()
  * @method static Builder whereSlackId($slackId)
  */
+#[WithoutIncrementing]
+#[Fillable('id', 'username', 'email', 'member', 'first_name', 'last_name', 'github_username', 'birthday', 'slack_id', 'stripe_card_holder_id')]
+#[Appends('member_code')]
 class Customer extends Model
 {
     use Notifiable;
     use SoftDeletes;
     use HasFactory;
-
-    public $incrementing = false;
-
-    protected $fillable = [
-        'id',
-        'username',
-        'email',
-        'member',
-        'first_name',
-        'last_name',
-        'github_username',
-        'birthday',
-        'slack_id',
-        'stripe_card_holder_id',
-    ];
-
-    protected $appends = [
-        'member_code',
-    ];
 
     protected function casts(): array
     {

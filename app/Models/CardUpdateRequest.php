@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -13,17 +14,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string card
  * @property Customer customer
  */
+#[Fillable('type', 'customer_id', 'card')]
 class CardUpdateRequest extends Model
 {
     public const string ACTIVATION_TYPE = 'enable';
 
     public const string DEACTIVATION_TYPE = 'disable';
-
-    protected $fillable = [
-        'type',
-        'customer_id',
-        'card',
-    ];
 
     public function customer(): BelongsTo
     {

@@ -6,26 +6,16 @@ use App\External\WooCommerce\Api\WooCommerceApi;
 use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 
+#[Signature('denhac:woocommerce-hooks')]
+#[Description('Set Up WooCommerce Webhooks')]
 class SetUpDenhacWebhooks extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'denhac:woocommerce-hooks';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Set Up WooCommerce Webhooks';
-
     protected $topics = [
         'customer.created' => 'Customer Created',
         'customer.updated' => 'Customer Updated',

@@ -3,20 +3,15 @@
 namespace App\Console\Commands\QuickBooks;
 
 use App\External\QuickBooks\QuickBooksAuthSettings;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use QuickBooksOnline\API\Core\OAuth\OAuth2\OAuth2LoginHelper;
 
+#[Signature('quickbooks:link')]
+#[Description('Generate link to auth denhac QuickBooks instance')]
 class Link extends Command
 {
-    protected $signature = 'quickbooks:link';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Generate link to auth denhac QuickBooks instance';
-
     public function handle(): void
     {
         if (QuickBooksAuthSettings::hasKnownAuth()) {
